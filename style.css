@@ -1,0 +1,88 @@
+/* ===== CLEAN DARK THEME ===== */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #121212;
+  color: #e0e0e0;
+  margin: 0;
+  text-align: center;
+}
+
+/* Header */
+h1 {
+  background: #1f1f1f;
+  color: #ffffff;
+  padding: 15px;
+  margin: 0;
+}
+
+/* Week select dropdown */
+select {
+  margin: 15px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background: #2a2a2a;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+/* Cards */
+.card {
+  background: #1e1e1e;
+  margin: 12px auto;
+  padding: 15px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 650px;
+  text-align: left;
+}
+
+/* Question text */
+.card p {
+  margin: 6px 0;
+}
+
+/* Options */
+input[type="radio"] {
+  margin-right: 6px;
+}
+
+/* Button */
+button {
+  background: #2a2a2a;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  margin: 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3a3a3a;
+}
+
+/* Result text */
+#result {
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* Correct answer */
+.correct {
+  color: lightgreen;
+  font-weight: bold;
+}
+
+/* Wrong answer */
+.wrong {
+  color: red;
+  font-weight: bold;
+}
+
+/* Not answered */
+.not-answered {
+  color: orange;
+  font-weight: bold;
+}

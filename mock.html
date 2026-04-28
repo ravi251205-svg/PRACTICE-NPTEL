@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mock Test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🎯 Mock Test</h1>
+
+<button onclick="location.href='index.html'">⬅ Back</button>
+
+<select onchange="startMock(this.value)">
+  <option value="">Select Test</option>
+  <option value="10">10 Questions</option>
+  <option value="50">50 Questions</option>
+  <option value="100">100 Questions</option>
+  <option value="120">120 Questions</option>
+</select>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Submit</button>
+
+<p id="result"></p>
+
+<script src="data.js"></script>
+
+<script>
+let quizDiv = document.getElementById("quiz");
+let currentQuestions = [];
+
+function startMock(count) {
+  quizDiv.innerHTML = "";
+  document.getElementById("result").innerText = "";
+
+  let all = data.flatMap(w => w.questions);
+
+  // Shuffle
+  all.sort(() => Math.random() - 0.5);
+
+  currentQuestions = all.slice(0, count);
+
+  currentQuestions.forEach((q, i) => {
+    let html = `<div class="card"><p>${i+1}. ${q.q}</p>`;
+
+    q.options.forEach(opt => {
+      html += `<input type="radio" name="q${i}" value="${opt}"> ${opt}<br>`;
+    });
+
+    html += `<p id="res${i}"></p></div>`;
+    quizDiv.innerHTML += html;
+  });
+}
+
+function submitQuiz() {
+  let score = 0;
+
+  currentQuestions.forEach((q, i) => {
+    let selected = document.querySelector(`input[name="q${i}"]:checked`);
+    let res = document.getElementById(`res${i}`);
+
+    if (!selected) {
+      res.innerHTML = "❌ Not answered";
+      res.className = "not-answered";
+      return;
+    }
+
+    if (selected.value === q.a) {
+      score++;
+      res.innerHTML = "✅ Correct";
+      res.className = "correct";
+    } else {
+      res.innerHTML = `❌ Wrong (Correct: ${q.a})`;
+      res.className = "wrong";
+    }
+  });
+
+  document.getElementById("result").innerText =
+    "Score: " + score + " / " + currentQuestions.length;
+}
+</script>
+
+</body>
+</html>

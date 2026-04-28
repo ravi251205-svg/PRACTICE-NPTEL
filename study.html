@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>📖 Study Mode</h1>
+
+
+<!-- Week Select -->
+<select id="weekSelect" onchange="loadStudy()">
+  <option value="">Select Week</option>
+</select>
+
+<div id="content"></div>
+
+<script src="data.js"></script>
+
+<script>
+let select = document.getElementById("weekSelect");
+let div = document.getElementById("content");
+
+// Fill dropdown
+data.forEach(w => {
+  let opt = document.createElement("option");
+  opt.value = w.week;
+  opt.text = w.week;
+  select.appendChild(opt);
+});
+
+function loadStudy() {
+  let selected = select.value;
+  div.innerHTML = "";
+
+  let weekData = data.find(w => w.week === selected);
+
+  if (!weekData) return;
+
+  weekData.questions.forEach(q => {
+    div.innerHTML += `
+      <div class="card">
+        <p><b>Q:</b> ${q.q}</p>
+        <p><b>Answer:</b> ${q.a}</p>
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>

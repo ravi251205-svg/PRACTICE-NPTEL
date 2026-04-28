@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Practice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🧠 Practice Quiz</h1>
+
+<button onclick="location.href='index.html'">⬅ Back</button>
+
+<select id="weekSelect" onchange="loadQuiz()">
+  <option value="all">All Weeks</option>
+</select>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Submit</button>
+
+<p id="result"></p>
+
+<script src="data.js"></script>
+
+<script>
+let select = document.getElementById("weekSelect");
+let quizDiv = document.getElementById("quiz");
+let currentQuestions = [];
+
+// Fill dropdown
+data.forEach(w => {
+  let opt = document.createElement("option");
+  opt.value = w.week;
+  opt.text = w.week;
+  select.appendChild(opt);
+});
+
+function loadQuiz() {
+  let selected = select.value;
+  quizDiv.innerHTML = "";
+
+  if (selected === "all") {
+    currentQuestions = data.flatMap(w => w.questions);
+  } else {
+    let weekData = data.find(w => w.week === selected);
+    currentQuestions = weekData ? weekData.questions : [];
+  }
+
+  currentQuestions.forEach((q, i) => {
+    let html = `<div class="card"><p>${i+1}. ${q.q}</p>`;
+
+    q.options.forEach(opt => {
+      html += `<input type="radio" name="q${i}" value="${opt}"> ${opt}<br>`;
+    });
+
+    html += `<p id="res${i}"></p></div>`;
+    quizDiv.innerHTML += html;
+  });
+}
+
+function submitQuiz() {
+  let score = 0;
+
+  currentQuestions.forEach((q, i) => {
+    let selected = document.querySelector(`input[name="q${i}"]:checked`);
+    let res = document.getElementById(`res${i}`);
+
+    if (!selected) {
+      res.innerHTML = "❌ Not answered";
+      res.className = "not-answered";
+      return;
+    }
+
+    if (selected.value === q.a) {
+      score++;
+      res.innerHTML = "✅ Correct";
+      res.className = "correct";
+    } else {
+      res.innerHTML = `❌ Wrong (Correct: ${q.a})`;
+      res.className = "wrong";
+    }
+  });
+
+  document.getElementById("result").innerText =
+    "Score: " + score + " / " + currentQuestions.length;
+}
+</script>
+
+</body>
+</html>
